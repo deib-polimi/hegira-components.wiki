@@ -40,7 +40,16 @@ The methods `connect` and `disconnect` will not be discussed since they are spec
 The method `toMyModel` should behave as follows:
 * Extract the data from the database (according to its API).
 * Transform the data into the intermediate meta-model by means of the appropriate transformer.
-* Serialize the data using Apache Thrift library (see the other adapters)
+* Serialize the data using Apache Thrift library (see the other adapters).
+* Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
+
+The method `toMyModelPartitioned` performs a partitioned data migration, and, for each _table_, it should behave as follows:
+* Retrieve, from ZooKeeper, the total number of entities written so far for this _table_.
+* Calculate the total number of Virtual Data Partitions (VDPs) for this _table_.
+* Check whether it is possible to start migrating a VDP, otherwise wait.
+* Extract entities VDP per VDP, announcing that the migration for that specific VDP has started.
+* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed).
+* Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
 
