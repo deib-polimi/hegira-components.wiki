@@ -67,5 +67,30 @@ The method `fromMyModel` should behave as follows:
 The method `fromMyModelPartitioned` performs part of the partitioned data migration.
 It behaves exactly as the the non-partitioned method, except for the fact that, after persisting an entity into the target database, it increments a counter relative to that particular VDP by means of the method `updateVDPsCounters`, already implemented by the class `AbstractDatabase`.
 
+## Update the supported database list
+Edit the method ```List<String> getSupportedDatabseList()``` contained in file Constants.java:
+
+```java
+...
+public static final String NEW_DB="NEWDB";
+public static List<String> getSupportedDatabseList(){
+	...
+	list.add(NEW_DB);
+	return list;
+}
+```
 
 ## Update DatabaseFactory
+The class `DatabaseFactory` is part of the Abstract Factory Pattern, and it instantiates the proper database adapter. Hence, when adding support for a new database (suppose NEWDB), this class needs to be modified as follows:
+```java
+public class DatabaseFactory {
+	...
+	public static AbstractDatabase getDatabase(String name, Map<String, String> options){
+		switch(name){
+			case Constants.NEW_DB:
+				return new NEWDB(options);
+			...
+		}
+	}
+}
+```
