@@ -11,9 +11,8 @@ public interface ITransformer<DBModel> {
 }
 ```
 Two different examples of transformers, one for GAE Datastore and another for Azure Tables, can be found in the repository, under the package `it.polimi.hegira.transformers`.
-A more in-depth explanation on the mappings can be found [here](http://www.modaclouds.eu/wp-content/uploads/2012/09/MODAClouds_D6.6_DataSynchronisationTechniques.pdf)
 
-
+A more in-depth explanation on the mappings can be found [here](http://www.modaclouds.eu/wp-content/uploads/2012/09/MODAClouds_D6.6_DataSynchronisationTechniques.pdf).
 
 ## Writing the adapter
 
