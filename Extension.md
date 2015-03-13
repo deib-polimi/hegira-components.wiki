@@ -44,11 +44,11 @@ The method `toMyModel` should behave as follows:
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
 The method `toMyModelPartitioned` performs a partitioned data migration, and, for each _table_, it should behave as follows:
-* Retrieve, from ZooKeeper, the total number of entities written so far for this _table_.
-* Calculate the total number of Virtual Data Partitions (VDPs) for this _table_.
-* Check whether it is possible to start migrating a VDP, otherwise wait.
+* Retrieve, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
+* Calculate the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
+* Check whether it is possible to start migrating a VDP (by using the method `canMigrate`), otherwise wait.
 * Extract entities VDP per VDP, announcing that the migration for that specific VDP has started.
-* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed).
+* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed, by using the method `notifyFinishedMigration`).
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
