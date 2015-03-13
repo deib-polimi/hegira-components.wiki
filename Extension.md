@@ -55,12 +55,16 @@ The method `toMyModelPartitioned` performs part of the partitioned data migratio
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
-
+#### Storing data
 The method `fromMyModel` should behave as follows:
 * Extract the data from the Task Queue, using the methods contained in the class `TaskQueue.java`.
 * De-serialize the data using Apache Thrift library (see the other adapters).
 * Transform those data into from the intermediate meta-model towards the destination data-model, by means of the appropriate transformer.
 * Persist the transformed data into the target database.
 * If it succeeds send an acknowledgement to the Task Queue, otherwise send a negative-acknowledgement.  
+
+#### Storing data to support fault-tolerance, monitoring and data synchronization
+The method `fromMyModelPartitioned` performs part of the partitioned data migration, and it should behave as follows:
+
 
 ## Update DatabaseFactory
