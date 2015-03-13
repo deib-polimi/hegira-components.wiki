@@ -1,5 +1,5 @@
 In order to add support for a new database, the following steps need to be done:
-* [Writing the transformers](1)
+* [Writing the transformers](#1)
 
 ## Writing the transformers <a name="1"></a>
 A transformer is a method which allows to map a data-model to the intermediate meta-model or viceversa.
