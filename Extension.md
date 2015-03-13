@@ -1,6 +1,7 @@
 In order to add support for a new database, the following steps need to be done:
+* [Writing the transformers](1)
 
-## Writing the transformers
+## Writing the transformers <a name="1"></a>
 A transformer is a method which allows to map a data-model to the intermediate meta-model or viceversa.
 
 For each new database a new Transformer class, containing the two transformers, must be implemented. This class should extend the interface `ITransformer.java`, which looks as follows:
