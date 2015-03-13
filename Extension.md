@@ -35,14 +35,17 @@ public abstract class AbstractDatabase {
 	public abstract List<String> getTableList();
 }
 ``` 
+### Connection and disconnection
 The methods `connect` and `disconnect` will not be discussed since they are specific of each database.
 
+### Extracting data
 The method `toMyModel` should behave as follows:
 * Extract the data from the database (according to its API).
 * Transform the data into the intermediate meta-model by means of the appropriate transformer.
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
+### Extracting data to support fault-tolerance, monitoring and data synchronization
 The method `toMyModelPartitioned` performs part of the partitioned data migration, and, for each _table_, it should behave as follows:
 * Retrieve, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
 * Calculate the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
