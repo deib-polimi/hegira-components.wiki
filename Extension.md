@@ -43,7 +43,7 @@ The method `toMyModel` should behave as follows:
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
-The method `toMyModelPartitioned` performs a partitioned data migration, and, for each _table_, it should behave as follows:
+The method `toMyModelPartitioned` performs part of the partitioned data migration, and, for each _table_, it should behave as follows:
 * Retrieve, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
 * Calculate the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
 * Check whether it is possible to start migrating a VDP (by using the method `canMigrate`), otherwise wait.
@@ -52,5 +52,12 @@ The method `toMyModelPartitioned` performs a partitioned data migration, and, fo
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
+
+The method `fromMyModel` should behave as follows:
+* Extract the data from the Task Queue, using the methods contained in the class `TaskQueue.java`.
+* De-serialize the data using Apache Thrift library (see the other adapters).
+* Transform those data into from the intermediate meta-model towards the destination data-model, by means of the appropriate transformer.
+* Persist the transformed data into the target database.
+* If it succeeds send an acknowledgement to the Task Queue, otherwise send a negative-acknowledgement.  
 
 ## Update DatabaseFactory
