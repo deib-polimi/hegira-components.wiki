@@ -1,5 +1,8 @@
 In order to add support for a new database, the following steps need to be done:
 * [Writing the transformers](#1)
+* [Writing the adapter](#2)
+* [Update the supported database list](#3)
+* [Update DatabaseFactory](#4)
 
 ## Writing the transformers <a name="1"></a>
 A transformer is a method which allows to map a data-model to the intermediate meta-model or viceversa.
@@ -15,7 +18,7 @@ Two different examples of transformers, one for GAE Datastore and another for Az
 
 A more in-depth explanation on the mappings can be found [here](http://www.modaclouds.eu/wp-content/uploads/2012/09/MODAClouds_D6.6_DataSynchronisationTechniques.pdf).
 
-## Writing the adapter
+## Writing the adapter <a name="2"></a>
 An adapter is a class, specific for each database, which extends the `AbstractDatabase` class. All abstract methods need to be implemented according to the interfaces exposed by each database.
 
 The class `AbstractDatabase` contains the following abstract methods:
@@ -68,7 +71,7 @@ The method `fromMyModel` should behave as follows:
 The method `fromMyModelPartitioned` performs part of the partitioned data migration.
 It behaves exactly as the the non-partitioned method, except for the fact that, after persisting an entity into the target database, it increments a counter relative to that particular VDP by means of the method `updateVDPsCounters`, already implemented by the class `AbstractDatabase`.
 
-## Update the supported database list
+## Update the supported database list <a name="3"></a>
 Edit the method ```List<String> getSupportedDatabseList()``` contained in file Constants.java:
 
 ```java
@@ -81,7 +84,7 @@ public static List<String> getSupportedDatabseList(){
 }
 ```
 
-## Update DatabaseFactory
+## Update DatabaseFactory <a name="4"></a>
 The class `DatabaseFactory` is part of the Abstract Factory Pattern, and it instantiates the proper database adapter. Hence, when adding support for a new database (suppose NEWDB), this class needs to be modified as follows:
 ```java
 public class DatabaseFactory {
