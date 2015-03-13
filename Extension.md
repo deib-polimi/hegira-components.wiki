@@ -49,9 +49,9 @@ The method `toMyModel` should behave as follows:
 The method `toMyModelPartitioned` performs part of the partitioned data migration, and, for each _table_, it should behave as follows:
 * Retrieve, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
 * Calculate the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
-* Check whether it is possible to start migrating a VDP (by using the method `canMigrate`), otherwise wait.
+* Check whether it is possible to start migrating a VDP (by using the method `canMigrate`, already implemented by the class `AbstractDatabase`), otherwise wait.
 * Extract entities VDP per VDP, announcing that the migration for that specific VDP has started.
-* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed, by using the method `notifyFinishedMigration`).
+* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed, by using the method `notifyFinishedMigration`, already implemented by the class `AbstractDatabase`).
 * Serialize the data using Apache Thrift library (see the other adapters).
 * Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
@@ -64,7 +64,8 @@ The method `fromMyModel` should behave as follows:
 * If it succeeds send an acknowledgement to the Task Queue, otherwise send a negative-acknowledgement.  
 
 #### Storing data to support fault-tolerance, monitoring and data synchronization
-The method `fromMyModelPartitioned` performs part of the partitioned data migration, and it should behave as follows:
+The method `fromMyModelPartitioned` performs part of the partitioned data migration.
+It behaves exactly as the the non-partitioned method, except for the fact that, after persisting an entity into the target database, it increments a counter relative to that particular VDP by means of the method `updateVDPsCounters`, already implemented by the class `AbstractDatabase`.
 
 
 ## Update DatabaseFactory
