@@ -40,7 +40,7 @@ public abstract class AbstractDatabase {
 }
 ``` 
 #### Connection and disconnection
-The methods `connect` and `disconnect` will not be discussed since they are specific of each database.
+The methods `connect` and `disconnect`, as the names suggest, should perform the connection and disconnection from the specific database. They should be called inside a `try-catch-finally` block.
 
 #### Extracting data
 The method `toMyModel` should behave as follows:
