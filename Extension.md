@@ -44,32 +44,32 @@ The methods `connect` and `disconnect`, as the names suggest, should perform the
 
 #### Extracting data
 The method `toMyModel` should behave as follows:
-* Extract the data from the database (according to its API).
-* Transform the data into the intermediate meta-model by means of the appropriate transformer.
-* Serialize the data using Apache Thrift library (see the other adapters).
-* Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
+* Extracts the data from the database (according to its API).
+* Transforms the data into the intermediate meta-model by means of the appropriate transformer.
+* Serializes the data using Apache Thrift library (see the other adapters).
+* Publishes those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
 #### Extracting data to support fault-tolerance, monitoring and data synchronization
 The method `toMyModelPartitioned` performs part of the partitioned data migration, and, for each _table_, it should behave as follows:
-* Retrieve, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
-* Calculate the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
-* Check whether it is possible to start migrating a VDP (by using the method `canMigrate`, already implemented by the class `AbstractDatabase`), otherwise wait.
-* Extract entities VDP per VDP, announcing that the migration for that specific VDP has started.
-* Transform the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggyback the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP announce that the migration of that VDP has been completed, by using the method `notifyFinishedMigration`, already implemented by the class `AbstractDatabase`).
-* Serialize the data using Apache Thrift library (see the other adapters).
-* Publish those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
+* Retrieves, from the snapshot, the total number of entities written for this _table_, at the moment the snapshot was computed.
+* Calculates the total number of Virtual Data Partitions (VDPs) for this _table_ (by means of the provided utility library, VDPUtils).
+* Checks whether it is possible to start migrating a VDP (by using the method `canMigrate`, already implemented by the class `AbstractDatabase`), otherwise waits.
+* Extracts entities VDP per VDP, announcing that the migration for that specific VDP has started.
+* Transforms the extracted data into the intermediate meta-model, by means of the appropriate transformer, and piggybacks the effective number of entities extracted for that VDP. (In case no entities were extracted for that VDP, it announces that the migration of that VDP has been completed, by using the method `notifyFinishedMigration`, already implemented by the class `AbstractDatabase`).
+* Serializes the data using Apache Thrift library (see the other adapters).
+* Publishes those serialized data into the Task Queue, using the methods contained in the class `TaskQueue.java`.
 
 #### Storing data
 The method `fromMyModel` should behave as follows:
-* Extract the data from the Task Queue, using the methods contained in the class `TaskQueue.java`.
-* De-serialize the data using Apache Thrift library (see the other adapters).
-* Transform those data into from the intermediate meta-model towards the destination data-model, by means of the appropriate transformer.
-* Persist the transformed data into the target database.
-* If it succeeds send an acknowledgement to the Task Queue, otherwise send a negative-acknowledgement.  
+* Extracts the data from the Task Queue, using the methods contained in the class `TaskQueue.java`.
+* De-serializes the data using Apache Thrift library (see the other adapters).
+* Transforms those data into from the intermediate meta-model towards the destination data-model, by means of the appropriate transformer.
+* Persists the transformed data into the target database.
+* If it succeeds, it sends an acknowledgement to the Task Queue, otherwise sends a negative-acknowledgement.  
 
 #### Storing data to support fault-tolerance, monitoring and data synchronization
 The method `fromMyModelPartitioned` performs part of the partitioned data migration.
-It behaves exactly as the the non-partitioned method, except for the fact that, after persisting an entity into the target database, it increments a counter relative to that particular VDP by means of the method `updateVDPsCounters`, already implemented by the class `AbstractDatabase`.
+It behaves exactly as the the non-partitioned method, except for the fact that, after persisting an entity into the target database, it increments a counter relative to that particular VDP by means of the method `updateVDPsCounters`, already implemented in the class `AbstractDatabase`.
 
 ## Update the supported database list <a name="3"></a>
 Edit the method ```List<String> getSupportedDatabseList()``` contained in file Constants.java:
